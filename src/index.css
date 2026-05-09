@@ -1,0 +1,113 @@
+:root {
+  --glass: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --neon-cyan: #00f2ff;
+  --neon-purple: #bc13fe;
+  --text: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dashboard-container {
+  display: grid;
+  grid-template-columns: 350px 1fr 300px;
+  gap: 20px;
+  width: 95%;
+  max-width: 1400px;
+  height: 85vh;
+}
+
+/* Glassmorphism Card Style */
+.glass-panel {
+  background: var(--glass);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Clock & Calendar */
+.top-info {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.clock {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* Calculator specific styles */
+.calc-display {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  text-align: right;
+  min-height: 80px;
+}
+
+.current-val { font-size: 2rem; overflow-x: auto; }
+
+.grid-btns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-2px); }
+.oper { color: var(--neon-cyan); font-weight: bold; }
+.danger { background: rgba(255, 71, 87, 0.3); }
+
+/* Notebook & Tasks */
+.note-input {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.note-list {
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.note-item {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  border-left: 3px solid var(--neon-purple);
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 10px; }
